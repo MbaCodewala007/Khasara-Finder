@@ -1,101 +1,91 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103c70">
 <title>Khasra Finder | Varanasi</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{--blue:#164e8a;--bg:#f3f6fa;--ink:#172536}*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#103c70,#1877a8);color:white;padding:20px 16px}
-header h1{margin:0;font-size:25px;letter-spacing:.3px}header p{margin:5px 0 0;color:#e3efff;font-size:13px}
-main{max-width:1100px;margin:16px auto;padding:0 12px;display:grid;grid-template-columns:330px 1fr;gap:14px}
-.panel,.mapwrap{background:white;border:1px solid #dce4ed;border-radius:14px;box-shadow:0 4px 16px #17385b0c}
-.panel{padding:16px}.panel h2{font-size:17px;margin:0 0 12px}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
-input,select,button{width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;font-size:14px;background:white}
-button{cursor:pointer;font-weight:650;background:var(--blue);color:white;border:0;margin-top:10px}
-button.secondary{background:#eaf1f8;color:#164e8a;border:1px solid #cbdcec}
-button:disabled{opacity:.5;cursor:not-allowed}
-.help{font-size:12px;color:#5d6b7b;line-height:1.5}
-.notice{background:#fff8e8;border:1px solid #f1d99c;color:#6e5014;padding:10px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:12px}
-.maphead{padding:12px 15px;border-bottom:1px solid #e5ebf1;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.maphead strong{font-size:14px}#map{height:570px;border-radius:0 0 14px 14px}
-.status{font-size:12px;color:#536578;padding:10px 14px;min-height:36px}
-.pill{font-size:11px;background:#eaf4ff;color:#15518a;padding:5px 8px;border-radius:30px}
-.filelabel{display:block;padding:10px;border:1px dashed #9db1c7;border-radius:9px;margin-top:7px;font-size:12px}
-footer{max-width:1100px;margin:12px auto 30px;padding:0 12px;color:#607080;font-size:12px;line-height:1.6}
-a{color:#155b9a}
-@media(max-width:760px){main{grid-template-columns:1fr}.panel{order:1}.mapwrap{order:2}#map{height:450px}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header><h1>KHASRA FINDER</h1><p>Varanasi • Land parcel locator • Personal-use MVP</p></header>
-<main>
-<section class="panel">
-<h2>खसरा / गाटा खोजें</h2>
-<label>जनपद</label><select id="district"><option value="Varanasi">वाराणसी</option></select>
-<label>तहसील</label><select id="tehsil"><option>सदर</option><option>पिंडरा</option><option>राजातालाब</option></select>
-<label>मौजा / गाँव</label><input id="village" placeholder="गाँव का नाम लिखें">
-<label>गाटा / खसरा नंबर</label><input id="gata" placeholder="जैसे 442">
-<button id="search">नक्शे में खोजें</button>
-<div class="help" style="margin-top:8px">खोज तभी वास्तविक प्लॉट दिखाएगी जब उस गाँव का सही GeoJSON / GIS डेटा अपलोड किया गया हो।</div>
-<label>अधिकृत GeoJSON डेटा जोड़ें</label>
-<input id="geoFile" type="file" accept=".geojson,.json,application/geo+json,application/json">
-<div class="help">फाइल आपके ब्राउज़र में ही पढ़ी जाएगी; सर्वर पर अपलोड नहीं होगी। GeoJSON properties में gata, khasra या plot_no जैसा नंबर होना चाहिए।</div>
-<button class="secondary" id="demo">डेमो डेटा लोड करें</button>
-<button class="secondary" id="clear">मैप साफ करें</button>
-<div class="notice"><b>डेटा की ईमानदार स्थिति:</b> डेमो प्लॉट काल्पनिक है। इसे किसी वास्तविक गाटा या सरकारी रिकॉर्ड का प्रमाण न मानें। अभी सरकारी पोर्टल से live API कनेक्शन नहीं है।</div>
-<label>सरकारी स्रोत</label>
-<div class="help">• <a target="_blank" href="https://upbhulekh.gov.in/">UP Bhulekh – खतौनी</a><br>• <a target="_blank" href="https://upbhunaksha.gov.in/Public/LayarPublic.aspx">UP Bhu Naksha – भू-नक्शा</a><br>• <a target="_blank" href="https://upbhulekh.gov.in/GeoDashboard/public_report?distCode=197">Varanasi GeoDashboard</a></div>
-</section>
-<section class="mapwrap">
-<div class="maphead"><strong>Satellite / Street Map</strong><span class="pill" id="mapmode">OpenStreetMap view</span></div>
-<div id="map"></div><div class="status" id="status">वाराणसी का नक्शा लोड हो रहा है।</div>
-</section>
+<header class="site-header">
+  <div>
+    <h1>KHASRA FINDER</h1>
+    <p>Varanasi • Unified Land Information Portal • Zero-budget MVP</p>
+  </div>
+  <span class="header-tag">Personal-use project</span>
+</header>
+
+<main class="layout">
+  <section class="panel search-panel">
+    <h2>भूमि / गाटा खोजें</h2>
+    <label for="district">जनपद</label>
+    <select id="district"><option value="varanasi">वाराणसी</option></select>
+
+    <label for="tehsil">तहसील</label>
+    <select id="tehsil">
+      <option value="sadar">वाराणसी सदर</option>
+      <option value="pindra">पिंडरा</option>
+      <option value="rajatalab">राजातालाब</option>
+    </select>
+
+    <label for="villageSelect">गाँव / मौजा (directory)</label>
+    <select id="villageSelect">
+      <option value="">गाँव directory अभी जोड़ी नहीं गई</option>
+    </select>
+    <p class="hint" id="villageDirectoryStatus">अभी official village-name/code list import होना बाकी है। नीचे गाँव का नाम manually भी लिख सकते हैं।</p>
+
+    <label for="villageManual">गाँव का नाम (manual)</label>
+    <input id="villageManual" type="text" placeholder="गाँव / मौजा का नाम">
+
+    <label for="gata">गाटा / खसरा नंबर</label>
+    <input id="gata" type="text" placeholder="जैसे 442" autocomplete="off">
+
+    <button id="searchBtn" type="button">अपने GIS डेटा में खोजें</button>
+
+    <div class="section-divider"></div>
+    <h3>GIS डेटा जोड़ें</h3>
+    <label class="file-picker" for="geoFile">GeoJSON / JSON फाइल चुनें</label>
+    <input id="geoFile" type="file" accept=".geojson,.json,application/geo+json,application/json">
+    <p class="hint">फाइल सिर्फ इस browser में पढ़ी जाती है; server पर upload नहीं होती। Feature properties में gata/khasra/plot_no और village/village_code होना बेहतर है।</p>
+    <button id="clearBtn" class="button-light" type="button">मैप और चयन साफ करें</button>
+
+    <div class="section-divider"></div>
+    <h3>सरकारी पोर्टल</h3>
+    <p class="hint">ये official portals अलग tab में खुलेंगे। अभी KHASRA FINDER में उनका live API connection नहीं है।</p>
+    <a class="portal-link" href="https://upbhulekh.gov.in/" target="_blank" rel="noopener noreferrer">UP Bhulekh – खतौनी खोलें ↗</a>
+    <a class="portal-link" href="https://upbhunaksha.gov.in/Public/LayarPublic.aspx" target="_blank" rel="noopener noreferrer">UP Bhu Naksha खोलें ↗</a>
+    <a class="portal-link" href="https://upbhulekh.gov.in/GeoDashboard/public_report?distCode=197" target="_blank" rel="noopener noreferrer">Varanasi GIS progress report ↗</a>
+
+    <div class="notice">
+      <strong>डेटा सत्यता:</strong> अभी सरकारी records स्वतः fetch नहीं होते। वास्तविक boundary केवल अधिकृत और सत्यापित GeoJSON से दिखाई जाएगी। Demo/approximate geometry को सरकारी नक्शा न मानें।
+    </div>
+  </section>
+
+  <section class="map-panel">
+    <div class="map-heading">
+      <div>
+        <strong>Interactive GIS Map</strong>
+        <p id="mapMode">OpenStreetMap Street View</p>
+      </div>
+      <span class="status-pill" id="dataStatus">GIS data: not loaded</span>
+    </div>
+    <div id="map" role="application" aria-label="Varanasi interactive map"></div>
+    <div id="status" class="status-message" role="status" aria-live="polite">नक्शा तैयार हो रहा है।</div>
+    <div class="map-legend">
+      <span><i class="legend-boundary"></i> Uploaded parcel boundary</span>
+      <span><i class="legend-marker"></i> Search location / marker</span>
+    </div>
+  </section>
 </main>
+
 <footer>
-<b>महत्वपूर्ण:</b> यह व्यक्तिगत उपयोग के लिए prototype है, सरकारी सेवा नहीं। लोकेशन/क्षेत्रफल की पुष्टि राजस्व विभाग के आधिकारिक रिकॉर्ड और अधिकृत सर्वे से करें। Google Satellite layer शामिल नहीं है; यह MVP OpenStreetMap tiles उपयोग करता है। OSM tile usage policy लागू होती है।
+  <strong>महत्वपूर्ण:</strong> यह स्वतंत्र personal-use tool है, सरकारी वेबसाइट नहीं। Bhulekh/Bhu Naksha के प्रमाणित रिकॉर्ड के लिए संबंधित सरकारी पोर्टल/राजस्व विभाग की प्रक्रिया मान्य होगी।
+  Map tiles के लिए OpenStreetMap और Esri की attribution, usage policy तथा service limits लागू हैं।
 </footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const map=L.map('map').setView([25.3176,82.9739],12);
-const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-let features=[],layerGroup=L.featureGroup().addTo(map),marker=null,polygon=null,manualPoints=[],manualLine=null;
-const statusEl=document.getElementById('status');
-function status(t){statusEl.textContent=t}
-function norm(v){return String(v??'').trim().toLowerCase().replace(/\s+/g,'')}
-function findNo(p){for(const k of Object.keys(p||{})){if(['gata','khasra','plot_no','plotno','parcel_id','gatanumber'].includes(k.toLowerCase().replace(/[\s-]/g,'')))return p[k]}return null}
-function addFeatures(fc,label='डेटा'){layerGroup.clearLayers();features=fc.features||[];let hits=0;
- features.forEach(f=>{const n=findNo(f.properties);if(norm(n)===norm(document.getElementById('gata').value)||label==='डेमो'){const l=L.geoJSON(f,{style:{color:'#ffca28',weight:3,fillColor:'#ffeb3b',fillOpacity:.28}}).addTo(layerGroup);l.bindPopup('<b>गाटा: </b>'+String(n??'डेमो')+'<br><small>स्रोत: '+label+'</small>');hits++;}});
- if(hits){map.fitBounds(layerGroup.getBounds().pad(.25));status(hits+' matching feature(s) मिले। '+(label==='डेमो'?'यह काल्पनिक demo geometry है।':'डेटा अपलोड की गई GeoJSON फाइल से है।'))}
- else status('इस GeoJSON में दिए गए गाटा नंबर का matching polygon नहीं मिला। properties में gata/khasra/plot_no जाँचें।');
-}
-document.getElementById('search').onclick=()=>{
- const v=document.getElementById('village').value.trim(),g=document.getElementById('gata').value.trim();
- if(!v||!g){status('कृपया गाँव और गाटा नंबर भरें।');return}
- if(!features.length){status('अभी कोई GIS dataset लोड नहीं है। अधिकृत GeoJSON अपलोड करें या Demo देखें।');return}
- addFeatures({type:'FeatureCollection',features},'अपलोड किया गया GIS डेटा');
-};
-document.getElementById('geoFile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());if(j.type==='Feature')j.features=[j];if(j.type!=='FeatureCollection'||!Array.isArray(j.features))throw Error('GeoJSON FeatureCollection नहीं है');features=j.features;status('GeoJSON लोड हुआ: '+features.length+' feature(s)। अब गाँव और गाटा नंबर भरकर खोजें।')}
- catch(err){status('फाइल पढ़ने में समस्या: '+err.message)}
-};
-document.getElementById('demo').onclick=()=>{
- document.getElementById('gata').value='DEMO-442';
- document.getElementById('village').value='Demo Village (काल्पनिक)';
- const fc={type:'FeatureCollection',features:[{type:'Feature',properties:{gata:'DEMO-442',note:'Fictional demo only'},geometry:{type:'Polygon',coordinates:[[[82.973,25.318],[82.974,25.3182],[82.9742,25.3174],[82.9732,25.3172],[82.973,25.318]]]}}]};
- features=fc.features;addFeatures(fc,'डेमो'); 
-};
-document.getElementById('clear').onclick=()=>{layerGroup.clearLayers();features=[];status('मैप साफ कर दिया गया।')};
-map.on('click',e=>{
- manualPoints.push([e.latlng.lat,e.latlng.lng]);
- if(manualLine)map.removeLayer(manualLine);
- if(manualPoints.length>1)manualLine=L.polyline(manualPoints,{color:'#e65100',weight:3,dashArray:'6 5'}).addTo(map);
- if(manualPoints.length>=3){const pts=manualPoints.map(p=>[p[1],p[0]]);pts.push(pts[0]);const area= Math.abs(pts.slice(0,-1).reduce((s,p,i)=>s+p[0]*pts[i+1][1]-pts[i+1][0]*p[1],0))/2*111320*111320*Math.cos(map.getCenter().lat*Math.PI/180);status('Manual sketch: '+manualPoints.length+' points • लगभग '+area.toFixed(1)+' m² (अनुमानित; सर्वे/कानूनी माप नहीं)।');}
- else status('Manual sketch: '+manualPoints.length+' point(s)। तीन या अधिक पॉइंट लगाएँ।');
-});
-map.on('dblclick',()=>{manualPoints=[];if(manualLine){map.removeLayer(manualLine);manualLine=null}status('Manual sketch reset.')});
-</script>
-</body></html>
+<script src="js/app.js"></script>
+</body>
+</html>
