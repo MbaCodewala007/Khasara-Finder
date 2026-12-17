@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sadar",
+    "name_hi": "वाराणसी सदर",
+    "name_en": "Varanasi Sadar",
+    "dashboard_summary_revenue_villages": 569,
+    "pdf_report_rows": 570,
+    "directory_status": "imported_review_spelling"
+  },
+  {
+    "id": "pindra",
+    "name_hi": "पिंडरा",
+    "name_en": "Pindra",
+    "dashboard_summary_revenue_villages": 422,
+    "pdf_report_rows": 422,
+    "directory_status": "imported_review_spelling"
+  },
+  {
+    "id": "rajatalab",
+    "name_hi": "राजातालाब",
+    "name_en": "Raja Ka Talab",
+    "dashboard_summary_revenue_villages": 434,
+    "pdf_report_rows": 434,
+    "directory_status": "imported_review_spelling"
+  }
+]
