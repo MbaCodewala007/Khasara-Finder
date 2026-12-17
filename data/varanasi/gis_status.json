@@ -1,0 +1,53 @@
+{
+  "district": "Varanasi",
+  "source": "UP Bhulekh GeoDashboard",
+  "report_observation": "PDF reports supplied by user and checked 2026-12-18",
+  "pdf_report_totals": {
+    "sadar": {
+      "rows": 570,
+      "verified": 377
+    },
+    "pindra": {
+      "rows": 422,
+      "verified": 392
+    },
+    "rajatalab": {
+      "rows": 434,
+      "verified": 402
+    },
+    "district": {
+      "rows": 1426,
+      "verified": 1171
+    }
+  },
+  "dashboard_summary_snapshot": {
+    "sadar": {
+      "revenue_villages": 569,
+      "linked_bhunaksha": 377,
+      "georeferenced": 376,
+      "remaining_villages": 1,
+      "mapsheets": 399,
+      "georeferenced_mapsheets": 397,
+      "remaining_mapsheets": 2
+    },
+    "pindra": {
+      "revenue_villages": 422,
+      "linked_bhunaksha": 392,
+      "georeferenced": 392,
+      "remaining_villages": 0,
+      "mapsheets": 416,
+      "georeferenced_mapsheets": 416,
+      "remaining_mapsheets": 0
+    },
+    "rajatalab": {
+      "revenue_villages": 434,
+      "linked_bhunaksha": 402,
+      "georeferenced": 402,
+      "remaining_villages": 0,
+      "mapsheets": 423,
+      "georeferenced_mapsheets": 423,
+      "remaining_mapsheets": 0
+    }
+  },
+  "important_note": "The supplied Sadar PDF lists 570 rows while the captured dashboard summary lists 569 revenue villages. Preserve both figures pending official clarification. Aggregate linked/georeferenced counts do not prove row-level parcel polygon availability. Row-level Bhunaksha-linked/georeferenced values are left unknown when not reliably exposed by the PDF."
+}
